@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Best Friend</title>
+
+<style>
+body{
+background: linear-gradient(to right,#ff9a9e,#fad0c4);
+text-align:center;
+font-family: Arial;
+padding:40px;
+}
+
+h1{color:white;}
+
+button{
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin:5px;
+}
+
+.game-box{
+background:white;
+padding:20px;
+margin:20px auto;
+width:300px;
+border-radius:15px;
+}
+
+#heart{
+font-size:40px;
+cursor:pointer;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:5px;
+justify-content:center;
+margin-top:10px;
+}
+
+.cell{
+width:80px;
+height:80px;
+background:#fff;
+border:2px solid #333;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+</style>
+
+<script>
+
+// Best friend message
+function message(){
+alert("Dear Best Friend 💖\n\nYou are the most special person in my life.\nThank you for always supporting me.\nI am lucky to have you 😊");
+}
+
+// Guess number game
+let number = Math.floor(Math.random()*10)+1;
+
+function guess(){
+let user=document.getElementById("guess").value;
+
+if(user==number){
+alert("🎉 Correct!");
+number=Math.floor(Math.random()*10)+1;
+}else{
+alert("Try again 😅");
+}
+}
+
+// Heart game
+let score=0;
+
+function heartGame(){
+score++;
+document.getElementById("score").innerText=score;
+}
+
+// Tic Tac Toe
+let currentPlayer="X";
+
+function play(cell){
+if(cell.innerHTML==""){
+cell.innerHTML=currentPlayer;
+currentPlayer=(currentPlayer=="X")?"O":"X";
+}
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>For My Best Friend 💫</h1>
+
+<p>You make my life happier 😊</p>
+
+<button onclick="message()">Click Me</button>
+
+<div class="game-box">
+<h3>🎮 Game 1: Guess the Number</h3>
+<p>Guess number between 1-10</p>
+<input type="number" id="guess">
+<br><br>
+<button onclick="guess()">Guess</button>
+</div>
+
+<div class="game-box">
+<h3>🎮 Game 2: Click the Heart</h3>
+<p>Score: <span id="score">0</span></p>
+<div id="heart" onclick="heartGame()">❤️</div>
+</div>
+
+<div class="game-box">
+<h3>🎮 Game 3: Tic Tac Toe</h3>
+<div class="board">
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+</div>
+</div>
+
+</body>
+</html>
